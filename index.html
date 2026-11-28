@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%239dc3e6'/%3E%3Cpath d='M6 16 L16 7 L26 16 V26 H6 Z' fill='%23e9e2d4' stroke='%234a5560' stroke-width='1.5'/%3E%3Crect x='14' y='19' width='4' height='7' fill='%236b4a2f'/%3E%3C/svg%3E"
+  />
+  <title>三层别墅游历</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <header id="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <path d="M4 15 L16 5 L28 15 V27 H4 Z" fill="#e9e2d4" stroke="#4a5560" stroke-width="1.6" />
+          <rect x="14" y="19" width="4" height="8" fill="#6b4a2f" />
+          <rect x="8" y="12" width="4" height="4" fill="#24384a" />
+          <rect x="20" y="12" width="4" height="4" fill="#24384a" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>三层别墅</strong>
+        <small>外部全景 · WebGL</small>
+      </span>
+    </header>
+
+    <button id="help-toggle" type="button" aria-label="显示或隐藏操作提示">?</button>
+
+    <div id="floor-picker" role="group" aria-label="楼层切换">
+      <button type="button" class="floor-btn active" data-floor="0" title="全部楼层可见（数字键 0）">全景</button>
+      <button type="button" class="floor-btn" data-floor="1" title="只看一楼（数字键 1）">1F</button>
+      <button type="button" class="floor-btn" data-floor="2" title="只看二楼（数字键 2）">2F</button>
+      <button type="button" class="floor-btn" data-floor="3" title="只看三楼（数字键 3）">3F</button>
+    </div>
+
+    <button id="mode-toggle" type="button" title="一键进屋 / 回到外部全景（快捷键 R 复位）">
+      进屋
+    </button>
+
+    <div id="hint" role="note">
+      <strong>WASD</strong> 自由飞行 · <strong>EC</strong> 升降 · 拖拽/方向键 转视角 · <strong>滚轮</strong> 前进后退 ·
+      <strong>F</strong> 剖墙（面向屏幕的墙半透明）· <strong>1/2/3/0</strong> 楼层切换 · <strong>R</strong> 复位 ·
+      <em>没有任何距离/角度限制</em>
+    </div>
+
+    <div id="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>正在加载场景…</p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
